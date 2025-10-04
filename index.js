@@ -49,20 +49,20 @@ function showQuestion() {
     questionElement.innerHTML = questionNumber + ":" + currentQuestion.question
 
 
-    // currentQuestion.answers.forEach( answer => {
-    //     const button = document.createElement("button")
-    //     button.innerHTML = answer.text
-    //     button.classList.add("btn")
-    //     answerButtons.appendChild(button)
+    currentQuestion.answers.forEach( answer => {
+        const button = document.createElement("button")
+        button.innerHTML = answer.text
+        button.classList.add("btn")
+        answerButtons.appendChild(button)
 
-    //     if(answer.correct){
-    //         button.dataset.correct = answer.correct
-    //     }
-    //     button.addEventListener("click", selectAnswer)
+        if(answer.correct){
+            button.dataset.correct = answer.correct
+        }
+        button.addEventListener("click", selectAnswer)
 
      
 
-    // })
+    })
 
 
     
@@ -84,19 +84,18 @@ function resetState() {
 
 // This oart is to check if the selected answer is correct or not 
 
-// function selectAnswer(e) {
-//     const selectedBtn = e.target 
-//     // the exact button the user clicked 
-//     const isCorrect = selectedBtn.dataset.correct === true
+function selectAnswer(e) {
+    const selectedBtn = e.target 
+    const isCorrect = selectedBtn.dataset.correct === true
 
-//     if(isCorrect){
-//         selectedBtn.classList.add("correct")
+    if(isCorrect){
+        selectedBtn.classList.add("correct")
 
-//     } else {
-//         selectedBtn.classList.add("incorrect")
-//     }
+    } else {
+        selectedBtn.classList.add("incorrect")
+    }
     
-//     }
+    }
 
 startQuiz()
 
